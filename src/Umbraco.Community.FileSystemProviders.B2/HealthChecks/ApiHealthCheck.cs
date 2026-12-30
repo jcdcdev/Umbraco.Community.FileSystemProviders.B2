@@ -53,6 +53,7 @@ internal class ApiHealthCheck(
         }
         catch (Exception ex)
         {
+            _logger.LogError(ex, "B2 API health check failed");
             return
             [
                 new HealthCheckStatus(textService.Localize("healthcheck", "b2FileSystemError"))

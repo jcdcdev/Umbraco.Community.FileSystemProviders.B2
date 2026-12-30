@@ -23,7 +23,7 @@ public class Constants
             public const string Id = "C4D3D3D3-4D3D-4D3D-4D3D-4D3D3D3D3D3D";
             public const string Name = "B2 Secret Key";
             public const string Description = "Checks if the B2 secret key is set.";
-            public const string ItemPath = $"{Section}:Credentials:KeyId";
+            public const string ItemPath = $"{Section}:Credentials:ApplicationKey";
             public const string ReadMoreLink = $"{DocsLink}#applicationkey";
         }
 
@@ -32,7 +32,7 @@ public class Constants
             public const string Id = "B4D3D3D3-4D3D-4D3D-4D3D-4D3D3D3D3D3D";
             public const string Name = "B2 Access Key";
             public const string Description = "Checks if the B2 access key is set.";
-            public const string ItemPath = $"{Section}:Credentials:ApplicationKey";
+            public const string ItemPath = $"{Section}:Credentials:KeyId";
             public const string ReadMoreLink = $"{DocsLink}#keyid";
         }
 
