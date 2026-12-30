@@ -12,7 +12,7 @@ using Our.Umbraco.StorageProviders.AWSS3.IO;
 using Our.Umbraco.StorageProviders.AWSS3.Services;
 using SixLabors.ImageSharp.Web.Caching;
 using SixLabors.ImageSharp.Web.Caching.AWS;
-using SixLabors.ImageSharp.Web.DependencyInjection;
+using SixLabors.ImageSharp.Web;
 using Umbraco.Cms.Core.Configuration.Models;
 using Umbraco.Cms.Core.DependencyInjection;
 using Umbraco.Cms.Infrastructure.DependencyInjection;
