@@ -7,11 +7,11 @@
 [![Project Website](https://jcdc.dev/badge/Project%20Website/primary/laptop)](https://jcdc.dev/umbraco-packages/s3-compatible-file-system-provider)
 
 
-An implementation of the Umbraco IFileSystem connecting your Umbraco Media section to a [BackBlaze B2 Storage account](https://www.backblaze.com/cloud-storage).
+An implementation of the Umbraco IFileSystem connecting your Umbraco Media section to an S3 Compatible storage account.
 
 ### Health Checks
 
-The package includes a suite of health checks to verify the connection to the B2 bucket.
+The package includes a suite of health checks to verify the connection to the configured bucket.
 
 ## Installation
 
@@ -22,6 +22,8 @@ dotnet add package Umbraco.Community.FileSystemProviders.B2
 ```
 
 ## Configuration
+
+The package ID and `B2` configuration section are retained for compatibility.
 
 1. Add the following configuration to your `appsettings.json` file:
 
