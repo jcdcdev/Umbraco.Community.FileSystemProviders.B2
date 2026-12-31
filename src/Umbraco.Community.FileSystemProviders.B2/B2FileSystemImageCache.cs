@@ -1,4 +1,5 @@
-﻿using Amazon.S3;
+﻿using System.Net;
+using Amazon.S3;
 using Amazon.S3.Model;
 using Microsoft.Extensions.Options;
 using Our.Umbraco.StorageProviders.AWSS3.IO;
@@ -21,10 +22,10 @@ public class B2FileSystemImageCache(
 
     public virtual async Task<IImageCacheResolver?> GetAsync(string key)
     {
-        key = Path.Combine("cache/", key);
+        key = $"cache/{key}";
         var request = new GetObjectMetadataRequest
         {
-            BucketName = b2Options.Value.BucketName,
+            BucketName = options.Value.BucketName,
             Key = key
         };
 
@@ -32,9 +33,9 @@ public class B2FileSystemImageCache(
         {
             // HEAD request throws a 404 if not found.
             var metadata = (await _client.GetObjectMetadataAsync(request)).Metadata;
-            return new AWSS3StorageCacheResolver(_client, b2Options.Value.BucketName, key, metadata);
+            return new AWSS3StorageCacheResolver(_client, options.Value.BucketName, key, metadata);
         }
-        catch
+        catch (AmazonS3Exception ex) when (ex.StatusCode == HttpStatusCode.NotFound)
         {
             return null;
         }
@@ -43,7 +44,7 @@ public class B2FileSystemImageCache(
 
     public virtual async Task SetAsync(string key, Stream stream, ImageCacheMetadata metadata)
     {
-        key = Path.Combine("cache/", key);
+        key = $"cache/{key}";
         var request = new PutObjectRequest
         {
             BucketName = options.Value.BucketName,
