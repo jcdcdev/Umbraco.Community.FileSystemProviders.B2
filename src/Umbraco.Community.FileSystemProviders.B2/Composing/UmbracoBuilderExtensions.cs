@@ -10,9 +10,8 @@ using Our.Umbraco.StorageProviders.AWSS3.DependencyInjection;
 using Our.Umbraco.StorageProviders.AWSS3.Imaging;
 using Our.Umbraco.StorageProviders.AWSS3.IO;
 using Our.Umbraco.StorageProviders.AWSS3.Services;
-using SixLabors.ImageSharp.Web.Caching;
 using SixLabors.ImageSharp.Web.Caching.AWS;
-using SixLabors.ImageSharp.Web.DependencyInjection;
+using SixLabors.ImageSharp.Web;
 using Umbraco.Cms.Core.Configuration.Models;
 using Umbraco.Cms.Core.DependencyInjection;
 using Umbraco.Cms.Infrastructure.DependencyInjection;
@@ -27,9 +26,9 @@ public static class UmbracoBuilderExtensions
 {
     public static void AddB2MediaFileSystem(this IUmbracoBuilder builder)
     {
-        var b2Section = builder.Config.GetSection("Umbraco:Storage:B2:Media");
+        var b2Section = builder.Config.GetSection(Constants.Section);
         var opt = b2Section.Get<B2Options>();
-        if (!opt?.Enabled ?? true)
+        if (opt?.Enabled != true)
         {
             builder.HealthChecks().Exclude<ApiHealthCheck>();
             return;
@@ -43,9 +42,8 @@ public static class UmbracoBuilderExtensions
             .SetCache<B2FileSystemImageCache>();
 
         builder.Services.AddOptions<B2Options>().Bind(b2Section);
-        builder.Services.AddSingleton(CreateS3Client);
-        builder.Services.AddSingleton<IAmazonS3>(CreateS3Client);
-        builder.Services.AddSingleton<IImageCache, B2FileSystemImageCache>();
+        builder.Services.AddSingleton<AmazonS3Client>(CreateS3Client);
+        builder.Services.AddSingleton<IAmazonS3>(sp => sp.GetRequiredService<AmazonS3Client>());
         builder.Services
             .AddOptions<AWSS3StorageCacheOptions>()
             .Configure<IOptions<B2Options>>((x, options) =>
@@ -64,15 +62,15 @@ public static class UmbracoBuilderExtensions
             });
 
         builder.Services
-            .AddOptions<AWSS3FileSystemOptions>("Media")
+            .AddOptions<AWSS3FileSystemOptions>(Constants.Aliases.MediaFileSystem)
             .Configure<IOptions<B2Options>, IOptions<GlobalSettings>>((x, config, settings) =>
             {
                 x.BucketName = config.Value.BucketName;
                 x.VirtualPath = settings.Value.UmbracoMediaPath;
             });
 
-        builder.Services.AddSingleton<IAWSS3FileSystemProvider, B2FileSystemProvider>();
         builder.Services.AddSingleton<B2FileSystemProvider>();
+        builder.Services.AddSingleton<IAWSS3FileSystemProvider>(sp => sp.GetRequiredService<B2FileSystemProvider>());
         builder.Services.AddSingleton<B2FileSystemFactory>();
         builder.Services.AddSingleton<AWSS3FileSystemMiddleware>();
 
